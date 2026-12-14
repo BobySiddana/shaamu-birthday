@@ -157,7 +157,7 @@ function petals(count=18){for(let i=0;i<count;i++){setTimeout(()=>{const el=docu
 setInterval(()=>{if(document.visibilityState==='visible'){floatingHearts(3);petals(2);}},1200);
 document.getElementById('startBtn').addEventListener('click',()=>{startMusic();musicBtn.classList.add('show');show('envelopeScreen');burstHearts(20);petals(15)});
 const env=document.getElementById('envelope');
-function openEnvelope(){if(env.classList.contains('open'))return;env.classList.add('open');burstHearts(28);petals(24);setTimeout(()=>show('letterScreen'),1200);}
+function openEnvelope(){if(env.classList.contains('open'))return;env.classList.add('open');burstHearts(28);petals(24);setTimeout(()=>show('letterScreen'),3000);}
 document.getElementById('envelopeStage').addEventListener('click',openEnvelope);
 document.getElementById('envelopeStage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
 document.getElementById('continueBtn').addEventListener('click',()=>{show('finalScreen');burstHearts(24);petals(12)});
