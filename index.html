@@ -22,7 +22,7 @@ h2{font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.2}
 button.primary{border:1px solid #e77b96;background:linear-gradient(135deg,#8e1838,#c52d53);color:white;border-radius:999px;padding:15px 27px;letter-spacing:.04em;box-shadow:0 8px 30px #b51e4c44;cursor:pointer;transition:.25s}
 button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d52d5566}
 .small-note{font:12px Arial,sans-serif;color:#c89aa6;margin-top:18px}
-.heart{position:fixed;bottom:-40px;z-index:1;pointer-events:none;opacity:0;color:#ff7897;text-shadow:0 0 15px #ff426f;animation:floatUp linear forwards}
+.heart{position:fixed;bottom:-40px;z-index:2;pointer-events:none;color:#ff7897;font-size:16px;opacity:.9;text-shadow:0 0 15px #ff426f;animation:floatUp linear forwards}
 .petal{position:fixed;top:-30px;z-index:1;pointer-events:none;width:13px;height:19px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#ff9aaf,#a50e35);opacity:.8;animation:fall linear forwards}
 @keyframes floatUp{to{transform:translateY(-115vh) translateX(var(--drift)) rotate(35deg);opacity:0}}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:.1}}
@@ -50,7 +50,6 @@ button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d52d5566
 </head>
 <body>
 <button class="music-toggle" id="musicToggle" aria-label="Toggle music">♫ Music: On</button>
-
 <section class="screen active" id="opening">
  <div class="wrap">
   <div class="eyebrow">A little something, made just for you</div>
@@ -61,7 +60,6 @@ button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d52d5566
   <p class="small-note">Made with a little extra care — Jay</p>
  </div>
 </section>
-
 <section class="screen" id="envelopeScreen">
  <div class="wrap">
   <div class="eyebrow">Just for you</div>
@@ -77,7 +75,6 @@ button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d52d5566
   <p class="small-note">A few words from my heart</p>
  </div>
 </section>
-
 <section class="screen" id="letterScreen">
  <div class="wrap">
   <div class="eyebrow">December 23 · A day to celebrate you</div>
@@ -85,20 +82,16 @@ button.primary:hover{transform:translateY(-3px);box-shadow:0 12px 36px #d52d5566
   <div class="divider"></div>
   <article class="message-card">
    <div class="message">Happy Birthday! ❤️ to the most beautiful person in my life ..🥹🎂🎉🎊🥳
-
 I don’t know what I did to deserve someone like you in my life but I’m grateful that you exist. If there’s one thing I wish for? it’s that you never lose that beautiful smile. The world may not always be kind to you but I hope you never forget that you deserve nothing less than happiness and if I could make one wish today it would be to see you smiling in every chapter of your life. ❤️
-
 I don’t know what the future has planned for us but I know one thing that meeting you has given me countless reasons to smile 😊..You are not just someone I Lv, you are someone whose happiness genuinely matters to me…🥹🤍
 
 I know we fight sometimes, and things aren not always perfect between us but no matter how many times we fall apart.. we always find our way back to each other and that’s what makes us special. 😁🙃
-
 Thank you for bearing with me all this time. 🤭❤️</div>
    <div class="signature">— Jay … ❤️</div>
   </article>
   <div style="margin-top:22px"><button class="primary" id="continueBtn">One last thing… ❤️</button></div>
  </div>
 </section>
-
 <section class="screen" id="finalScreen">
  <div class="wrap">
   <div class="eyebrow">And one more thing…</div>
@@ -107,18 +100,16 @@ Thank you for bearing with me all this time. 🤭❤️</div>
   <button class="primary" id="cakeBtn">A little more… 🎁</button>
  </div>
 </section>
-
 <section class="screen" id="cakeScreen">
  <div class="wrap">
   <div class="eyebrow">December 23</div>
   <div class="cake">🎂</div>
-  <h1 style="font-size:clamp(2.5rem,9vw,5rem)">Happy Birthday,<br>Shaamu! ❤️</h1>
+  <h1 style="font-size:clamp(2.5rem,9vw,5rem)">Happy Birthday,<br>Shaamu.. ❤️</h1>
   <p class="lead">May life always give you reasons to smile. 🥰</p>
   <div class="divider"></div>
   <p class="small-note">With all my heart,<br><span style="font-family:Georgia,serif;font-size:1.3rem;color:#ffe0e8">— Jay … ❤️</span></p>
  </div>
 </section>
-
 <script>
 const screens=[...document.querySelectorAll('.screen')];
 function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));}
@@ -142,17 +133,35 @@ function startMusic(){
  const tick=()=>{if(!musicOn)return;const now=audioCtx.currentTime;playNote(melody[noteIndex%melody.length],now,1.7);if(noteIndex%4===0)playNote(melody[(noteIndex+4)%melody.length]/2,now,2.2);noteIndex++;musicTimer=setTimeout(tick,780);};tick();
 }
 function stopMusic(){musicOn=false;clearTimeout(musicTimer);musicBtn.textContent='♫ Music: Off';}
+function playBirthdaySong(){
+ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.42;master.connect(audioCtx.destination);}
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ stopMusic();
+ musicBtn.textContent='♫ Happy Birthday!'; 
+ // Familiar Happy Birthday melody, played as a soft piano-like chime.
+ const G=392.00,A=440.00,C=523.25,B=493.88,D=587.33,E=659.25,F=698.46,G5=783.99;
+ const beat=.43;
+ const song=[
+  [G,1],[G,1],[A,2],[G,2],[C,2],[B,3],
+  [G,1],[G,1],[A,2],[G,2],[D,2],[C,3],
+  [G,1],[G,1],[G5,2],[E,2],[C,2],[B,2],[A,3],
+  [F,1],[F,1],[E,2],[C,2],[D,2],[C,3]
+ ];
+ let t=audioCtx.currentTime+.12;
+ song.forEach(([freq,beats])=>{playNote(freq,t,beat*beats*.88);t+=beat*beats;});
+ setTimeout(()=>{if(!musicOn)musicBtn.textContent='♫ Music: Off';},Math.ceil(song.reduce((sum,n)=>sum+n[1],0)*beat*1000)+500);
+}
 musicBtn.addEventListener('click',()=>musicOn?stopMusic():startMusic());
 function burstHearts(count=24){for(let i=0;i<count;i++){setTimeout(()=>{const el=document.createElement('div');el.className='heart';el.textContent=['♥','♡','❤'][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(6+Math.random()*6)+'s';el.style.setProperty('--drift',(Math.random()*120-60)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),13000)},i*130)}}
 function petals(count=18){for(let i=0;i<count;i++){setTimeout(()=>{const el=document.createElement('div');el.className='petal';el.style.left=Math.random()*100+'vw';el.style.animationDuration=(7+Math.random()*7)+'s';el.style.setProperty('--drift',(Math.random()*180-90)+'px');document.body.appendChild(el);setTimeout(()=>el.remove(),15000)},i*180)}}
-setInterval(()=>{if(document.visibilityState==='visible'){burstHearts(2);if(Math.random()>.5)petals(1)}},1700);
+setInterval(()=>{if(document.visibilityState==='visible'){floatingHearts(3);petals(2);}},1200);
 document.getElementById('startBtn').addEventListener('click',()=>{startMusic();musicBtn.classList.add('show');show('envelopeScreen');burstHearts(20);petals(15)});
 const env=document.getElementById('envelope');
 function openEnvelope(){if(env.classList.contains('open'))return;env.classList.add('open');burstHearts(28);petals(24);setTimeout(()=>show('letterScreen'),1200);}
 document.getElementById('envelopeStage').addEventListener('click',openEnvelope);
 document.getElementById('envelopeStage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
 document.getElementById('continueBtn').addEventListener('click',()=>{show('finalScreen');burstHearts(24);petals(12)});
-document.getElementById('cakeBtn').addEventListener('click',()=>{show('cakeScreen');burstHearts(45);petals(30)});
+document.getElementById('cakeBtn').addEventListener('click',()=>{show('cakeScreen');playBirthdaySong();burstHearts(45);petals(30)});
 </script>
 </body>
 </html>
